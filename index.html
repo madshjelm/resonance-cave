@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Resonance Cave</title>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!--
+    Import Map: Allows us to use bare module specifiers like
+    `import * as THREE from 'three'` in our ES module scripts,
+    resolving them to the Three.js CDN (jsDelivr).
+    Using Three.js r170 for stability.
+  -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!--
+    LOADING / ENTRY OVERLAY
+    This overlay covers the entire viewport and serves two purposes:
+    1. Shows a loading indicator while audio assets are fetched.
+    2. After loading, presents a "Click to Enter" button to satisfy
+       browser autoplay policies (AudioContext must be resumed from
+       a user gesture).
+  -->
+  <div id="overlay">
+    <div id="overlay-content">
+      <h1 id="overlay-title">Loading...</h1>
+      <div id="progress-bar-container">
+        <div id="progress-bar"></div>
+      </div>
+      <p id="overlay-subtitle"></p>
+      <button id="enter-btn" style="display: none;">Click to Enter Cave</button>
+      <p id="headphone-hint" style="display: none;">
+        Use headphones if possible for the best experience.
+      </p>
+    </div>
+  </div>
+
+  <!--
+    CROSSHAIR — a simple centered dot visible during pointer lock.
+    Hidden until the experience starts.
+  -->
+  <div id="crosshair" style="display: none;">+</div>
+
+  <!--
+    INSTRUCTIONS — shown when pointer lock is lost so the user
+    knows how to re-engage.
+  -->
+  <div id="instructions" style="display: none;">
+    <p>Click to look around &bull; WASD to move</p>
+  </div>
+
+  <!-- Main application entry point (ES module) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
